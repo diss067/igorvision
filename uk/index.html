@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E3B73" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1628" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="format-detection" content="telephone=no, address=no, email=no, date=no">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+
+<title>EURL L&#39;admin — SCADA, моніторинг та VPN Zero Trust для промисловості</title>
+<meta name="description" content="EURL L&#39;admin, Ліон. Розробка SCADA PcVue, інтеграція Siemens/Schneider/Wago, моніторинг Teltonika + Grafana та віддалений доступ NetBird Zero Trust.">
+<meta name="keywords" content="SCADA, PcVue, Siemens, Schneider, Wago, Teltonika, NetBird, WireGuard, Grafana, InfluxDB, Modbus, OPC UA">
+<meta name="author" content="EURL L'admin">
+<meta name="robots" content="index, follow">
+<meta name="language" content="uk">
+<meta name="geo.region" content="FR-69">
+<meta name="geo.placename" content="Lyon">
+
+<link rel="canonical" href="https://www.ladmin.fr/uk/">
+
+
+<link rel="alternate" hreflang="fr" href="https://www.ladmin.fr/fr/">
+<link rel="alternate" hreflang="en" href="https://www.ladmin.fr/en/">
+<link rel="alternate" hreflang="uk" href="https://www.ladmin.fr/uk/">
+<link rel="alternate" hreflang="es" href="https://www.ladmin.fr/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.ladmin.fr/fr/">
+
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://www.ladmin.fr/uk/">
+<meta property="og:site_name" content="EURL L'admin">
+<meta property="og:title" content="EURL L&#39;admin — SCADA, моніторинг і VPN Zero Trust для промисловості">
+<meta property="og:description" content="EURL L&#39;admin, Ліон. Розробка SCADA PcVue, інтеграція Siemens/Schneider/Wago, моніторинг Teltonika + Grafana та віддалений доступ NetBird Zero Trust.">
+<meta property="og:image" content="https://www.ladmin.fr/img/og-image.jpg">
+<meta property="og:image:alt" content="EURL L&#39;admin — Промислова ІТ, Ліон">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="EURL L&#39;admin — SCADA, моніторинг і VPN Zero Trust для промисловості">
+<meta name="twitter:description" content="EURL L&#39;admin, Ліон. Розробка SCADA PcVue, інтеграція Siemens/Schneider/Wago, моніторинг Teltonika + Grafana та віддалений доступ NetBird Zero Trust.">
+<meta name="twitter:image" content="https://www.ladmin.fr/img/og-image.jpg">
+
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/img/favicon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+
+
+<link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight-cyrillic-wght-normal.woff2" crossorigin>
+
+<link rel="stylesheet" href="/assets/styles.css">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "EURL L'admin",
+  "legalName": "EURL L'admin",
+  "url": "https://www.ladmin.fr",
+  "logo": "https://www.ladmin.fr/img/logo.png",
+  "email": "contact@ladmin.fr",
+  "description": "EURL L'admin, Ліон. Розробка SCADA PcVue, інтеграція Siemens/Schneider/Wago, моніторинг Teltonika + Grafana та віддалений доступ NetBird Zero Trust.",
+  "inLanguage": "uk",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "254 Rue Vendôme",
+    "postalCode": "69003",
+    "addressLocality": "Lyon",
+    "addressCountry": "FR"
+  },
+  "areaServed": "FR",
+  "knowsAbout": ["SCADA", "PcVue", "Siemens", "Schneider", "Teltonika", "NetBird", "Grafana", "Modbus", "OPC UA"],
+  "sameAs": [
+    "https://www.linkedin.com/in/oleksandr-afanasyev-929162200"
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Oleksandr Afanasyev",
+    "jobTitle": "Gérant",
+    "sameAs": "https://www.linkedin.com/in/oleksandr-afanasyev-929162200"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "EURL L'admin",
+  "image": "https://www.ladmin.fr/img/logo.png",
+  "url": "https://www.ladmin.fr",
+  "email": "contact@ladmin.fr",
+  "inLanguage": "uk",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "254 Rue Vendôme",
+    "postalCode": "69003",
+    "addressLocality": "Lyon",
+    "addressCountry": "FR"
+  },
+  "priceRange": "€€",
+  "areaServed": { "@type": "Country", "name": "France" }
+}
+</script>
+
+</head>
+<body>
+<a href="#main" class="skip-link">Перейти до основного вмісту</a>
+
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="bg-fx-schematic"></div>
+  <div class="bg-fx-halo"></div>
+  <div class="bg-fx-aurora"></div>
+  <div class="bg-fx-scanlines"></div>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo" style="text-decoration:none;color:inherit;">
+    <span class="logo-wrap">
+      <img src="/img/logo.png" alt="L'admin" width="622" height="286">
+      <svg class="logo-fx" viewBox="0 0 622 286" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+        <path id="logo-trace-1" class="trace" d="M 125 90 L 113 75 L 113 60 L 130 50 L 165 30 L 165 18"/>
+        <path id="logo-trace-2" class="trace" d="M 130 55 L 140 40 L 165 30 L 200 32 L 240 30 L 290 28 L 340 32"/>
+        <path id="logo-trace-3" class="trace" d="M 155 75 L 175 70 L 200 65 L 230 75 L 270 85 L 320 90 L 380 95"/>
+        <path id="logo-trace-4" class="trace" d="M 155 95 L 175 95 L 200 90 L 250 95 L 310 100 L 380 105 L 440 108"/>
+        <path id="logo-trace-5" class="trace" d="M 130 200 L 130 220 L 130 245 L 150 245 L 175 258 L 230 260 L 290 258"/>
+        <path id="logo-trace-6" class="trace" d="M 130 220 L 145 240 L 170 245 L 210 240 L 250 236 L 320 232 L 400 228"/>
+        <path id="logo-trace-7" class="trace" d="M 125 195 L 145 210 L 180 215 L 220 218 L 252 215 L 320 215 L 400 215 L 470 215"/>
+        <path id="logo-trace-8" class="trace" d="M 113 180 L 113 210 L 130 230 L 149 235 L 200 240 L 260 245 L 320 245"/>
+        <circle class="contact" cx="166" cy="18"  r="5"/>
+        <circle class="contact" cx="122" cy="25"  r="5"/>
+        <circle class="contact" cx="223" cy="36"  r="5"/>
+        <circle class="contact" cx="161" cy="46"  r="5"/>
+        <circle class="contact" cx="229" cy="82"  r="5"/>
+        <circle class="contact" cx="200" cy="65"  r="5"/>
+        <circle class="contact" cx="252" cy="215" r="5"/>
+        <circle class="contact" cx="149" cy="235" r="5"/>
+        <circle class="contact" cx="175" cy="258" r="5"/>
+        <circle class="contact" cx="250" cy="236" r="5"/>
+        <circle class="led-glow led-glow-1" cx="51" cy="143" r="4.5" fill="#1ce64a"/>
+        <circle class="led-glow led-glow-2" cx="66" cy="143" r="4.5" fill="#f0e500"/>
+        <circle class="led-glow led-glow-3" cx="72" cy="143" r="4.5" fill="#ff6a26"/>
+        <circle class="led-glow led-glow-4" cx="77" cy="143" r="4.5" fill="#e51919"/>
+        <rect   class="led-glow led-glow-5" x="68" y="155" width="12" height="5" rx="1" fill="#22d3ee"/>
+        <circle class="electron" r="4" cx="-50" cy="-50"/>
+        <rect class="screen-bg" x="20" y="54"  width="95" height="21"/>
+        <rect class="screen-bg" x="20" y="85"  width="95" height="14"/>
+        <rect class="screen-bg" x="20" y="112" width="95" height="14"/>
+        <text class="screen screen-1" x="67" y="64"  text-anchor="middle" dominant-baseline="central">T:23.4</text>
+        <text class="screen screen-2" x="67" y="92"  text-anchor="middle" dominant-baseline="central">0xFF7A</text>
+        <text class="screen screen-3" x="67" y="119" text-anchor="middle" dominant-baseline="central">RUN</text>
+      </svg>
+    </span>
+  </a>
+  
+<div class="lang-switcher" data-lang-switcher role="group" aria-label="Вибір мови">
+    <a href="/fr/" hreflang="fr" lang="fr"
+       >FR</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/en/" hreflang="en" lang="en"
+       >EN</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/uk/" hreflang="uk" lang="uk"
+       aria-current="page">UK</a><span class="sep" aria-hidden="true">·</span>
+    <a href="/es/" hreflang="es" lang="es"
+       >ES</a>
+</div>
+
+
+  <button class="theme-toggle" type="button"
+          aria-label="Перемкнути світлу / темну тему"
+          data-theme-toggle>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+    </svg>
+  </button>
+
+  <button class="nav-burger" type="button"
+          aria-label="Відкрити меню"
+          aria-expanded="false" aria-controls="nav-menu"
+          data-label-open="Відкрити меню"
+          data-label-close="Закрити меню">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  </button>
+
+  <div class="nav-menu" id="nav-menu">
+    <ul class="nav-links">
+      <li><a href="#services">Послуги</a></li>
+      <li><a href="#monitoring">Моніторинг</a></li>
+      <li><a href="#vpn">NetBird VPN</a></li>
+      <li><a href="#comparaison">Порівняння</a></li>
+      <li><a href="#about">Про нас</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Зв&#39;язатися</button>
+  </div>
+
+  <div class="nav-backdrop" hidden></div>
+</nav>
+
+<main id="main">
+<div class="hero-wrap" id="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal-v2" style="--i: 0">PcVue · Teltonika · NetBird WireGuard · InfluxDB / Grafana</div>
+      <h1 class="hero-title reveal-v2" style="--i: 1">SCADA, віддалений моніторинг та <em>доступ Zero&nbsp;Trust</em> для вашого виробництва.</h1>
+      <p class="hero-lede reveal-v2" style="--i: 2">Проєктування та інтеграція промислових SCADA-систем — PcVue, ПЛК Siemens / Schneider / Wago, SMS-сповіщення Teltonika та VPN NetBird для промислового, харчового та ядерного секторів.</p>
+      <div class="hero-btns reveal-v2" style="--i: 3">
+        <button class="btn-primary magnetic" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Обговорити проєкт →</button>
+        <button class="btn-secondary magnetic" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Переглянути послуги</button>
+      </div>
+    </div>
+
+    <div class="hero-right reveal-v2" style="--i: 1">
+      <figure class="hero-cockpit" aria-label="Огляд телеметрії в реальному часі (ілюстративно)">
+        <div class="cockpit-photo">
+          <picture>
+            <source type="image/webp" srcset="/img/hero-afanasyev.webp">
+            <img src="/img/hero-afanasyev.jpg" alt="Олександр Афанасьєв, керівник EURL L&#39;admin, працює над SCADA-системою"
+                 width="1024" height="768" loading="eager" decoding="async" fetchpriority="high">
+          </picture>
+          <span class="cockpit-photo-tag">ОФІС · 2026</span>
+          <div class="cockpit-photo-overlay">
+            <div class="cockpit-photo-name">Олександр Афанасьєв</div>
+            <div class="cockpit-photo-desc">Керівник · EURL L&#39;admin · Фахівець з промислової ІТ</div>
+          </div>
+        </div>
+
+        <div class="cockpit-panel" aria-hidden="true">
+          <header class="cockpit-bar">
+            <span class="cockpit-status">
+              <span class="cockpit-status-dot"></span>
+              <span class="cockpit-status-label">L&#39;ADMIN SCADA · LIVE</span>
+            </span>
+            <span class="cockpit-uptime">↑ 437д 14г</span>
+          </header>
+
+          <div class="cockpit-grid">
+            <div class="kpi kpi-green"
+                 data-kpi-key="plcUptime"
+                 data-kpi-base="99.7"
+                 data-kpi-period="30"
+                 data-kpi-drift="0.15">
+              <span class="kpi-label">Доступність ПЛК</span>
+              <span class="kpi-row">
+                <span class="kpi-num">99.7</span><span class="kpi-unit">%</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-green"
+                 data-kpi-key="sensorsOnline"
+                 data-kpi-base="142/150"
+                 data-kpi-period="60"
+                 data-kpi-drift="0">
+              <span class="kpi-label">Датчики онлайн</span>
+              <span class="kpi-row">
+                <span class="kpi-num">142/150</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-green"
+                 data-kpi-key="modbusLatency"
+                 data-kpi-base="18"
+                 data-kpi-period="10"
+                 data-kpi-drift="4">
+              <span class="kpi-label">Затримка Modbus</span>
+              <span class="kpi-row">
+                <span class="kpi-num">18</span><span class="kpi-unit">ms</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-cyan"
+                 data-kpi-key="mqttRate"
+                 data-kpi-base="487"
+                 data-kpi-period="5"
+                 data-kpi-drift="35">
+              <span class="kpi-label">Пропускна MQTT</span>
+              <span class="kpi-row">
+                <span class="kpi-num">487</span><span class="kpi-unit">msg/s</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-green"
+                 data-kpi-key="vpnTunnels"
+                 data-kpi-base="9"
+                 data-kpi-period="30"
+                 data-kpi-drift="1">
+              <span class="kpi-label">Тунелі VPN</span>
+              <span class="kpi-row">
+                <span class="kpi-num">9</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-cyan"
+                 data-kpi-key="energy"
+                 data-kpi-base="312"
+                 data-kpi-period="60"
+                 data-kpi-drift="12">
+              <span class="kpi-label">Енергія за годину</span>
+              <span class="kpi-row">
+                <span class="kpi-num">312</span><span class="kpi-unit">kWh</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-amber"
+                 data-kpi-key="activeAlerts"
+                 data-kpi-base="2"
+                 data-kpi-period="5"
+                 data-kpi-drift="1">
+              <span class="kpi-label">Активні тривоги</span>
+              <span class="kpi-row">
+                <span class="kpi-num">2</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+            <div class="kpi kpi-green"
+                 data-kpi-key="dissolvedO2"
+                 data-kpi-base="6.4"
+                 data-kpi-period="5"
+                 data-kpi-drift="0.3">
+              <span class="kpi-label">Розчинений O₂</span>
+              <span class="kpi-row">
+                <span class="kpi-num">6.4</span><span class="kpi-unit">mg/L</span>
+              </span>
+              <span class="kpi-dot"></span>
+            </div>
+          </div>
+
+          <svg class="cockpit-osc" viewBox="0 0 400 36" preserveAspectRatio="none" focusable="false">
+            <path class="osc-wave" d="M 0 18 Q 30 6, 60 18 T 120 18 T 180 18 T 240 18 T 300 18 T 360 18 L 400 18"/>
+            <path class="osc-square" d="M 0 28 L 40 28 L 40 14 L 80 14 L 80 28 L 130 28 L 130 14 L 170 14 L 170 28 L 220 28 L 220 14 L 260 14 L 260 28 L 320 28 L 320 14 L 360 14 L 360 28 L 400 28"/>
+          </svg>
+        </div>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<aside class="tech-strip" aria-label="Stack technique">
+  <span class="tech-chip">S7 SIEMENS</span>
+  <span class="tech-chip">MODBUS TCP</span>
+  <span class="tech-chip">OPC UA</span>
+  <span class="tech-chip">MQTT</span>
+  <span class="tech-chip">WIREGUARD</span>
+  <span class="tech-chip">INFLUXDB · GRAFANA</span>
+</aside>
+
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">15+</div><div class="stat-label">років досвіду</div></div>
+  <div class="stat"><div class="stat-num">14 000</div><div class="stat-label">змінних SCADA (проєкт Clauger)</div></div>
+  <div class="stat"><div class="stat-num">PcVue</div><div class="stat-label">11 → 16.3 міграція (Framatome)</div></div>
+  <div class="stat"><div class="stat-num">Open</div><div class="stat-label">source · без пропрієтарної ліцензії</div></div>
+</div>
+
+<span id="services"></span>
+<section id="scada">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 01 / Послуги</div>
+    <div>
+      <h2>Розробка <em>SCADA</em></h2>
+      <p>Повний цикл на PcVue — від проєктування до міграції, через розробку та супровід промислових застосунків.</p>
+    </div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <span class="tag tag-blue">PcVue 11–16.3</span>
+      <h3>Розробка та міграція SCADA</h3>
+      <p>Створення повноцінних застосунків PcVue, міграція з legacy-версій, скриптинг VBA/Python. Досвід роботи з проєктами до 14 000 змінних.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">PcVue 15.2–16.3</span>
+        <span class="proto-tag">WinCC</span>
+        <span class="proto-tag">InTouch</span>
+        <span class="proto-tag">VBA / Python</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <span class="tag tag-blue">Інтеграція ПЛК</span>
+      <h3>Siemens / Schneider / Wago</h3>
+      <p>Програмування TIA Portal, STEP 7. Зв&#39;язок S7, Modbus TCP, OPC UA/DA, PROFIBUS → TCP/IP. Резервовані системи.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">S7 S3xx–S15xx</span>
+        <span class="proto-tag">Modbus TCP</span>
+        <span class="proto-tag">OPC UA/DA</span>
+        <span class="proto-tag">PROFIBUS</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg></div>
+      <span class="tag tag-blue">Віртуалізація</span>
+      <h3>VM Linux / VMware / KVM</h3>
+      <p>Розгортання SCADA на VMware Workstation Pro, KVM, Hyper-V або Proxmox. Висока доступність та відновлення після збоїв.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">VMware</span>
+        <span class="proto-tag">KVM</span>
+        <span class="proto-tag">Proxmox</span>
+        <span class="proto-tag">Debian/Ubuntu</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <span class="tag tag-blue">Звіти</span>
+      <h3>DreamReport та документація</h3>
+      <p>Автоматичне формування звітів виробництва. Повна технічна документація для команд експлуатації та обслуговування.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">DreamReport</span>
+        <span class="proto-tag">Node-RED</span>
+        <span class="proto-tag">SQL Server</span>
+        <span class="proto-tag">PostgreSQL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="monitoring" class="alt">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 02 / Моніторинг</div>
+    <div>
+      <h2>Віддалений моніторинг та <em>SMS-сповіщення</em></h2>
+      <p>Два взаємодоповнюючих підходи — від автономного модема Teltonika до повного стека Linux + InfluxDB + Grafana.</p>
+    </div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card reveal">
+      <span class="tag tag-blue">Варіант A · Швидкий старт</span>
+      <h3>Маршрутизатор Teltonika + SMS-сповіщення</h3>
+      <p>Промисловий маршрутизатор 4G/5G (RutOS) з прямим підключенням до ПЛК. Надсилання SMS/Email за умовами (порогові значення, ІСТИНА/ХИБА). Працює без виділеного ПК, готовий за кілька годин.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Modbus TCP/RTU</span>
+        <span class="proto-tag">OPC UA</span>
+        <span class="proto-tag">MQTT</span>
+        <span class="proto-tag">DNP3</span>
+        <span class="proto-tag">SMS / Email</span>
+      </div>
+      <div class="price-grid">
+        <div class="price-cell"><div class="name">RUT200</div><div class="val" style="font-size:12px;">4G LTE Cat 4</div></div>
+        <div class="price-cell"><div class="name">RUT956</div><div class="val" style="font-size:12px;">4G + RS232/485 + GNSS</div></div>
+      </div>
+    </div>
+    <div class="card featured reveal reveal-delay-1">
+      <span class="tag tag-cyan">Варіант B · Просунутий — рекомендований</span>
+      <h3>Linux Debian + InfluxDB + Grafana</h3>
+      <p>Стек, перевірений у виробництві в Clauger та Framatome. Нативна підтримка всіх протоколів (S7, Modbus, OPC UA, MQTT). Дашборди, повна історія, SMS/Email-сповіщення через Grafana Alerting. Розгортання на VM, Mini PC або виділеному сервері.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Modbus</span>
+        <span class="proto-tag">S7comm</span>
+        <span class="proto-tag">OPC UA</span>
+        <span class="proto-tag">MQTT</span>
+        <span class="proto-tag">Telegraf</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.06);border-radius:var(--radius);padding:12px;margin-top:14px;border:1px solid rgba(255,255,255,0.1);">
+        <div style="font-size:10px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;color:#7FD4F5;margin-bottom:4px;">Рекомендоване обладнання</div>
+        <div style="font-size:13px;">MINISFORUM MS-01 · Intel i5-12600H · конфігурація включена в послугу</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="teltonika">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 03 / Архітектура</div>
+    <div>
+      <h2>Система оповіщення Teltonika — <em>детально</em></h2>
+      <p>Повна архітектура: промислові маршрутизатори Teltonika серій RUT/RUTM, централізоване керування RMS, open-source стек даних та SMS/Email-сповіщення.</p>
+    </div>
+  </div>
+
+  <div class="detail-intro">
+    <div class="detail-intro-logo">Teltonika</div>
+    <p>Ця система замінює традиційні рішення (Micromedia ALERT) сучасними open-source технологіями, залишаючись сумісною з усіма поширеними промисловими протоколами.</p>
+  </div>
+
+  <!-- SVG ALERT FLOW DIAGRAM -->
+  <div class="diagram-wrap" style="margin-bottom:2rem;">
+    <svg width="100%" viewBox="0 0 860 200" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Потік SMS-сповіщень Teltonika</title>
+      <desc>Схема потоку даних від датчиків до надсилання SMS-сповіщень</desc>
+      <defs>
+        <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Node 1: Capteur/PLC -->
+      <rect x="30" y="70" width="140" height="60" rx="10" fill="#FAEEDA" stroke="#F0D4A8" stroke-width="1.5"/>
+      <text x="100" y="96" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#633806">Датчик / ПЛК</text>
+      <text x="100" y="114" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#633806" opacity=".7">Modbus · OPC UA · S7</text>
+
+      <!-- Arrow 1 -->
+      <line x1="170" y1="100" x2="210" y2="100" stroke="#F0D4A8" stroke-width="2" marker-end="url(#arr2)" fill="none"/>
+      <text x="190" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="9" fill="#9B9A96">дані</text>
+
+      <!-- Node 2: Teltonika -->
+      <rect x="210" y="70" width="150" height="60" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.5"/>
+      <text x="285" y="96" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#633806">Модем Teltonika</text>
+      <text x="285" y="114" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#633806" opacity=".7">RUTM55 · Аналіз порогу</text>
+
+      <!-- Arrow 2 -->
+      <line x1="360" y1="100" x2="400" y2="100" stroke="#BA7517" stroke-width="2" marker-end="url(#arr2)" fill="none"/>
+      <text x="380" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="9" fill="#9B9A96">сповіщення</text>
+
+      <!-- Node 3: SMS -->
+      <rect x="400" y="70" width="130" height="60" rx="10" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="465" y="96" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0F6E56">SMS · Email</text>
+      <text x="465" y="114" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0F6E56" opacity=".7">Технік · Відповідальний</text>
+
+      <!-- Arrow 3 -->
+      <line x1="530" y1="100" x2="570" y2="100" stroke="#9FE1CB" stroke-width="2" marker-end="url(#arr2)" fill="none"/>
+      <text x="550" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="9" fill="#9B9A96">збереження</text>
+
+      <!-- Node 4: InfluxDB -->
+      <rect x="570" y="70" width="130" height="60" rx="10" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1.5"/>
+      <text x="635" y="96" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0C447C">InfluxDB</text>
+      <text x="635" y="114" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0C447C" opacity=".7">Часові ряди</text>
+
+      <!-- Arrow 4 -->
+      <line x1="700" y1="100" x2="740" y2="100" stroke="#B5D4F4" stroke-width="2" marker-end="url(#arr2)" fill="none"/>
+      <text x="720" y="92" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="9" fill="#9B9A96">візуал.</text>
+
+      <!-- Node 5: Grafana -->
+      <rect x="740" y="70" width="100" height="60" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.5"/>
+      <text x="790" y="96" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0C447C">Grafana</text>
+      <text x="790" y="114" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0C447C" opacity=".7">Дашборди</text>
+
+      <!-- RMS line (dotted, above) -->
+      <path d="M285 70 L285 40 L635 40 L635 70" stroke="#9B9A96" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+      <text x="460" y="33" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#9B9A96">Teltonika RMS — віддалене керування</text>
+    </svg>
+    <div class="diagram-label">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Повний потік: від промислового датчика до SMS-сповіщення та візуалізації Grafana — у реальному часі, з автоматичним архівуванням
+    </div>
+  </div>
+
+  <!-- PRODUCT VISUALS -->
+  <div class="photo-grid">
+    <div class="photo-card reveal">
+      <div class="product-visual product-visual-router">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="routerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2a2a2a"/>
+              <stop offset="100%" stop-color="#1a1a1a"/>
+            </linearGradient>
+            <linearGradient id="routerFace" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#333"/>
+              <stop offset="100%" stop-color="#222"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="#0E3B73"/>
+          <g opacity="0.15">
+            <path d="M0,60 L400,60 M0,120 L400,120 M0,180 L400,180" stroke="#fff" stroke-width="0.5"/>
+            <path d="M80,0 L80,240 M160,0 L160,240 M240,0 L240,240 M320,0 L320,240" stroke="#fff" stroke-width="0.5"/>
+          </g>
+          <!-- Router body -->
+          <rect x="90" y="80" width="220" height="90" rx="6" fill="url(#routerGrad)" stroke="#444" stroke-width="1"/>
+          <rect x="90" y="80" width="220" height="20" rx="6" fill="url(#routerFace)"/>
+          <text x="105" y="94" font-family="JetBrains Mono,monospace" font-size="9" fill="#7FD4F5" font-weight="600">TELTONIKA</text>
+          <text x="285" y="94" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="8" fill="#888">RUT956</text>
+          <!-- LEDs -->
+          <circle cx="108" cy="115" r="3" fill="#00A0DC"/>
+          <circle cx="122" cy="115" r="3" fill="#5EE270"/>
+          <circle cx="136" cy="115" r="3" fill="#5EE270"/>
+          <circle cx="150" cy="115" r="3" fill="#F5A623"/>
+          <text x="108" y="128" font-family="JetBrains Mono,monospace" font-size="6" fill="#666">PWR</text>
+          <text x="122" y="128" font-family="JetBrains Mono,monospace" font-size="6" fill="#666">4G</text>
+          <text x="136" y="128" font-family="JetBrains Mono,monospace" font-size="6" fill="#666">WAN</text>
+          <text x="150" y="128" font-family="JetBrains Mono,monospace" font-size="6" fill="#666">SIM</text>
+          <!-- Ethernet ports -->
+          <rect x="180" y="110" width="18" height="14" rx="1" fill="#111" stroke="#444"/>
+          <rect x="200" y="110" width="18" height="14" rx="1" fill="#111" stroke="#444"/>
+          <rect x="220" y="110" width="18" height="14" rx="1" fill="#111" stroke="#444"/>
+          <rect x="240" y="110" width="18" height="14" rx="1" fill="#111" stroke="#444"/>
+          <text x="209" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#555">4× ETHERNET</text>
+          <!-- RS232/485 -->
+          <rect x="270" y="110" width="25" height="14" rx="1" fill="#111" stroke="#444"/>
+          <text x="282" y="140" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#555">RS-485</text>
+          <!-- Screws corners -->
+          <circle cx="98" cy="88" r="1.5" fill="#555"/>
+          <circle cx="302" cy="88" r="1.5" fill="#555"/>
+          <circle cx="98" cy="162" r="1.5" fill="#555"/>
+          <circle cx="302" cy="162" r="1.5" fill="#555"/>
+          <!-- Antennas -->
+          <rect x="85" y="50" width="6" height="35" rx="3" fill="#222"/>
+          <rect x="309" y="50" width="6" height="35" rx="3" fill="#222"/>
+          <!-- Signal waves -->
+          <g opacity="0.6" stroke="#7FD4F5" stroke-width="1" fill="none">
+            <path d="M80,45 Q70,55 80,65"/>
+            <path d="M75,40 Q60,55 75,70"/>
+            <path d="M320,45 Q330,55 320,65"/>
+            <path d="M325,40 Q340,55 325,70"/>
+          </g>
+          <!-- Label bottom -->
+          <text x="200" y="210" text-anchor="middle" font-family="Instrument Serif,serif" font-size="14" fill="#fff" font-style="italic">Industrial 4G LTE Gateway</text>
+          <text x="200" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#7FD4F5" letter-spacing="2">MODBUS · OPC UA · DNP3 · MQTT</text>
+        </svg>
+      </div>
+      <div class="photo-card-body">
+        <h3>Teltonika RUT956</h3>
+        <p>Промисловий маршрутизатор 4G LTE Cat 4 · Dual-SIM · RS232 / RS485 · GNSS · DI/DO. Ідеальний для SCADA з legacy-обладнанням і надсилання SMS-сповіщень з віддалених об&#39;єктів.</p>
+      </div>
+    </div>
+    <div class="photo-card reveal reveal-delay-1">
+      <div class="product-visual product-visual-dashboard">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="dashBg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0B0B0A"/>
+              <stop offset="100%" stop-color="#18181A"/>
+            </linearGradient>
+            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#00A0DC" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#00A0DC" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#dashBg)"/>
+          <!-- Header bar -->
+          <rect x="0" y="0" width="400" height="22" fill="#1A1A1A"/>
+          <circle cx="12" cy="11" r="3" fill="#FF5F56"/>
+          <circle cx="24" cy="11" r="3" fill="#FFBD2E"/>
+          <circle cx="36" cy="11" r="3" fill="#27C93F"/>
+          <text x="56" y="14" font-family="JetBrains Mono,monospace" font-size="8" fill="#888">grafana · production monitoring</text>
+          <!-- KPI tiles -->
+          <g>
+            <rect x="14" y="34" width="80" height="36" rx="3" fill="#151517" stroke="#2a2a2d"/>
+            <text x="22" y="47" font-family="JetBrains Mono,monospace" font-size="7" fill="#5a5a5c">PRESSURE</text>
+            <text x="22" y="64" font-family="Instrument Serif,serif" font-size="18" fill="#7FD4F5">4.2</text>
+            <text x="60" y="64" font-family="JetBrains Mono,monospace" font-size="8" fill="#666">bar</text>
+            <rect x="102" y="34" width="80" height="36" rx="3" fill="#151517" stroke="#2a2a2d"/>
+            <text x="110" y="47" font-family="JetBrains Mono,monospace" font-size="7" fill="#5a5a5c">TEMP °C</text>
+            <text x="110" y="64" font-family="Instrument Serif,serif" font-size="18" fill="#5EE270">78.3</text>
+            <rect x="190" y="34" width="80" height="36" rx="3" fill="#151517" stroke="#2a2a2d"/>
+            <text x="198" y="47" font-family="JetBrains Mono,monospace" font-size="7" fill="#5a5a5c">FLOW L/MIN</text>
+            <text x="198" y="64" font-family="Instrument Serif,serif" font-size="18" fill="#F5A623">124</text>
+            <rect x="278" y="34" width="80" height="36" rx="3" fill="#151517" stroke="#2a2a2d"/>
+            <text x="286" y="47" font-family="JetBrains Mono,monospace" font-size="7" fill="#5a5a5c">ALERTS</text>
+            <text x="286" y="64" font-family="Instrument Serif,serif" font-size="18" fill="#FF5F56">2</text>
+          </g>
+          <!-- Chart area -->
+          <rect x="14" y="80" width="372" height="140" rx="3" fill="#151517" stroke="#2a2a2d"/>
+          <text x="24" y="93" font-family="JetBrains Mono,monospace" font-size="7" fill="#888">LAST 24H · TEMPERATURE + PRESSURE</text>
+          <!-- Grid lines -->
+          <g stroke="#2a2a2d" stroke-width="0.5">
+            <line x1="14" y1="120" x2="386" y2="120"/>
+            <line x1="14" y1="150" x2="386" y2="150"/>
+            <line x1="14" y1="180" x2="386" y2="180"/>
+          </g>
+          <!-- Area chart cyan -->
+          <path d="M20,180 L50,170 L80,155 L110,145 L140,160 L170,140 L200,125 L230,135 L260,115 L290,105 L320,120 L350,100 L380,110 L380,215 L20,215 Z" fill="url(#lineGrad)"/>
+          <path d="M20,180 L50,170 L80,155 L110,145 L140,160 L170,140 L200,125 L230,135 L260,115 L290,105 L320,120 L350,100 L380,110" stroke="#00A0DC" stroke-width="1.5" fill="none"/>
+          <!-- Second line green (pressure) -->
+          <path d="M20,200 L50,195 L80,185 L110,190 L140,175 L170,180 L200,165 L230,170 L260,155 L290,150 L320,160 L350,140 L380,150" stroke="#5EE270" stroke-width="1.2" fill="none" stroke-dasharray="0" opacity="0.8"/>
+          <!-- Data points -->
+          <g fill="#00A0DC">
+            <circle cx="200" cy="125" r="2"/>
+            <circle cx="290" cy="105" r="2"/>
+            <circle cx="350" cy="100" r="2"/>
+          </g>
+          <!-- Alert marker -->
+          <circle cx="170" cy="140" r="3" fill="#FF5F56" opacity="0.9"/>
+          <line x1="170" y1="143" x2="170" y2="215" stroke="#FF5F56" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="photo-card-body">
+        <h3>Дашборд Grafana</h3>
+        <p>Візуалізація промислових даних у реальному часі — графіки, Grafana Alerting, історія InfluxDB на кілька років.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODERN TELTONIKA LINEUP 2026 -->
+  <div style="max-width:1100px;margin:3rem auto 1.5rem;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:1.5rem;flex-wrap:wrap;">
+      <div>
+        <div class="mono" style="font-size:11px;color:var(--cyan-text);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:6px;">§ 03.1 — Лінійка 2026</div>
+        <h3 class="serif" style="font-size:26px;font-weight:400;letter-spacing:-0.02em;">Промислові маршрутизатори Teltonika — <em style="color:var(--blue);font-style:italic;">актуальна добірка</em></h3>
+      </div>
+      <div class="mono" style="font-size:11px;color:var(--text-muted);letter-spacing:0.05em;">RutOS · RMS · Made in Lithuania 🇱🇹</div>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-bottom:2rem;">
+    <div class="card reveal">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="6" x2="15" y2="6"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+      </div>
+      <span class="tag tag-blue">Компактний · 4G LTE</span>
+      <h3>RUT200 / RUT241</h3>
+      <p>Компактний маршрутизатор 4G LTE Cat 4, формат DIN-rail, Wi-Fi 2.4 GHz, 2× Ethernet, 1× DI / 1× DO. Ідеальний для CCTV, кіосків, BMS та віддаленого моніторингу з обмеженим бюджетом.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Modbus TCP</span>
+        <span class="proto-tag">OPC UA</span>
+        <span class="proto-tag">MQTT</span>
+        <span class="proto-tag">VPN</span>
+      </div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);letter-spacing:0.05em;">-40°C / +75°C · IP30</div>
+    </div>
+    <div class="card featured reveal reveal-delay-1">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="8" cy="14" r="1.5"/><circle cx="14" cy="14" r="1.5"/></svg>
+      </div>
+      <span class="tag tag-cyan">SCADA · Serial · Рекомендований</span>
+      <h3>RUT956 / RUT906</h3>
+      <p>Флагман для legacy SCADA: 4G Cat 4 Dual-SIM, RS232 DB9, RS485 full/half-duplex, мульти-констеляційний GNSS, 4× Ethernet, DI/DO, DLMS/COSEM, BACnet. Повноцінний шлюз Modbus.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">RS232 · RS485</span>
+        <span class="proto-tag">DNP3</span>
+        <span class="proto-tag">BACnet</span>
+        <span class="proto-tag">DLMS</span>
+        <span class="proto-tag">OPC UA</span>
+        <span class="proto-tag">GNSS</span>
+      </div>
+      <div class="mono" style="font-size:10px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.15);letter-spacing:0.05em;opacity:0.7;">-40°C / +65°C · Енергетика · SCADA · EV charging</div>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <span class="tag tag-teal">5G · Висока швидкість</span>
+      <h3>RUTX50 / RUTM51</h3>
+      <p>Маршрутизатор 5G Sub-6 GHz Dual-SIM для високошвидкісного відеоспостереження, телеобслуговування у реальному часі та об&#39;єктів з потребою у високій смузі пропускання. 4× Gigabit Ethernet, Wi-Fi 5/6.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">5G NSA/SA</span>
+        <span class="proto-tag">Modbus</span>
+        <span class="proto-tag">WireGuard</span>
+        <span class="proto-tag">IPsec</span>
+      </div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);letter-spacing:0.05em;">До 3.4 Gbps · Multi-carrier</div>
+    </div>
+    <div class="card reveal">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="10" y1="10" x2="10" y2="14"/><line x1="14" y1="10" x2="14" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
+      </div>
+      <span class="tag tag-blue">5G · Serial · Флагман</span>
+      <h3>RUTM55</h3>
+      <p>Новий промисловий флагман: 5G Dual-SIM + eSIM, RS232/RS485 serial, 4× Gigabit, Wi-Fi 5 dual-band. Для mission-critical застосувань, що поєднують високу швидкість і legacy-протоколи.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">5G</span>
+        <span class="proto-tag">eSIM</span>
+        <span class="proto-tag">RS232/485</span>
+        <span class="proto-tag">VRF</span>
+        <span class="proto-tag">RMS</span>
+      </div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);letter-spacing:0.05em;">Автоматизація · Енергетика · Smart city</div>
+    </div>
+    <div class="card reveal reveal-delay-1">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><line x1="6" y1="10" x2="6" y2="14"/><line x1="9" y1="10" x2="9" y2="14"/><line x1="12" y1="10" x2="12" y2="14"/><line x1="15" y1="10" x2="15" y2="14"/><line x1="18" y1="10" x2="18" y2="14"/></svg>
+      </div>
+      <span class="tag tag-amber">Switch · PoE+</span>
+      <h3>TSW202 / TSW212</h3>
+      <p>Керовані Gigabit-комутатори з PoE+, VLAN, IGMP, STP/RSTP та сумісністю з RMS. Сегментація промислової мережі та живлення IP-камер/датчиків одним кабелем.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">8× PoE+</span>
+        <span class="proto-tag">VLAN</span>
+        <span class="proto-tag">SNMP</span>
+        <span class="proto-tag">IGMP</span>
+      </div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);letter-spacing:0.05em;">Бюджет PoE 240 Вт · DIN-rail</div>
+    </div>
+    <div class="card reveal reveal-delay-2">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      </div>
+      <span class="tag tag-teal">Хмара · Керування</span>
+      <h3>Teltonika RMS</h3>
+      <p>Централізована хмарна платформа для нагляду за станом усіх маршрутизаторів, віддаленого застосування конфігурацій, журналювання подій і доступу до WebUI кожного пристрою через захищений тунель.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Керування парком</span>
+        <span class="proto-tag">Моніторинг</span>
+        <span class="proto-tag">OTA Firmware</span>
+        <span class="proto-tag">RMS Connect</span>
+      </div>
+      <div class="mono" style="font-size:10px;color:var(--text-muted);margin-top:12px;padding-top:10px;border-top:1px solid var(--border);letter-spacing:0.05em;">RMS-кредити включені під час налаштування</div>
+    </div>
+  </div>
+
+  <!-- SOFTWARE STACK -->
+  <div style="max-width:1100px;margin:3rem auto 1.5rem;">
+    <div class="mono" style="font-size:11px;color:var(--cyan-text);text-transform:uppercase;letter-spacing:0.15em;margin-bottom:6px;">§ 03.2 — Програмний стек</div>
+    <h3 class="serif" style="font-size:26px;font-weight:400;letter-spacing:-0.02em;">Шар даних та <em style="color:var(--blue);font-style:italic;">візуалізація</em></h3>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:1rem;">
+    <div class="card reveal">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E3B73" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+      </div>
+      <span class="tag tag-blue">База даних</span>
+      <h3>InfluxDB — зберігання часових рядів</h3>
+      <p>База даних, оптимізована для IoT і промисловості. Швидкий доступ до історичних даних, налаштовуваний термін зберігання, запити Flux для глибокої аналітики та безперервних агрегацій.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Time Series DB</span>
+        <span class="proto-tag">Flux Query</span>
+        <span class="proto-tag">Telegraf</span>
+        <span class="proto-tag">Стиснення 10×</span>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-1">
+      <div class="card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E3B73" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <span class="tag tag-blue">Візуалізація</span>
+      <h3>Grafana — дашборди та сповіщення</h3>
+      <p>Дашборди в реальному часі, історичні графіки, налаштовувані SMS/Email-сповіщення через Grafana Alerting + Grafana OnCall — нативна інтеграція з InfluxDB, PostgreSQL, Prometheus.</p>
+      <div class="proto-tags">
+        <span class="proto-tag">Дашборди</span>
+        <span class="proto-tag">Grafana Alerting</span>
+        <span class="proto-tag">Grafana OnCall</span>
+        <span class="proto-tag">Multi-source</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Processus d'envoi SMS -->
+  <div style="max-width:900px;margin:0 auto 2rem;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:1rem;">Процес надсилання SMS-сповіщення</h3>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h4>Збір промислових даних</h4>
+          <p>Датчики та ПЛК передають дані до модема Teltonika через Modbus TCP, MQTT або OPC UA в реальному часі.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h4>Оцінка умов</h4>
+          <p>Модем або Grafana аналізує отримані значення. Якщо поріг перевищено (напр., температура &gt; 80°C), сповіщення спрацьовує миттєво.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h4>Надсилання SMS відповідальним особам</h4>
+          <p>SMS з деталями інциденту (виміряне значення, обладнання, час) надсилається призначеним технікам.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h4>Архівування в InfluxDB</h4>
+          <p>Усі дані та події зберігаються в InfluxDB для подальшого аналізу та візуалізації в Grafana.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Avantages -->
+  <div style="max-width:900px;margin:0 auto 2rem;overflow-x:auto;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:1rem;">Переваги системи</h3>
+    <table class="advantage-table">
+      <thead>
+        <tr><th>Функціональність</th><th>Перевага</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Гнучкість</td><td>Адаптується до всіх промислових протоколів та наявного обладнання.</td></tr>
+        <tr><td>Надійність</td><td>Промислові модеми Teltonika — стабільне з&#39;єднання навіть у складних умовах.</td></tr>
+        <tr><td>Open Source</td><td>InfluxDB + Grafana — без пропрієтарної ліцензії, вільний розвиток.</td></tr>
+        <tr><td>Віддалене керування</td><td>Нагляд та переналаштування через Teltonika RMS звідусіль.</td></tr>
+        <tr><td>Масштабованість</td><td>Додавання нових датчиків і об&#39;єктів без переробки архітектури.</td></tr>
+        <tr><td>Економність</td><td>Легка self-hosted інфраструктура — без щорічних пропрієтарних ліцензій.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Scénarios -->
+  <div style="max-width:900px;margin:0 auto;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:1rem;">Приклади застосування</h3>
+    <div class="scenario-grid">
+      <div class="scenario-card">
+        <div class="scenario-label">Сценарій 1</div>
+        <h4>Контроль промислової температури</h4>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Датчик виявляє аномально високу температуру.</p>
+        <ul class="scenario-steps">
+          <li>Дані передаються до модема через Modbus TCP</li>
+          <li>SMS надсилається відповідальному з деталями інциденту</li>
+          <li>Дані зберігаються в InfluxDB та візуалізуються в Grafana</li>
+        </ul>
+      </div>
+      <div class="scenario-card">
+        <div class="scenario-label">Сценарій 2</div>
+        <h4>Керування електричними збоями</h4>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">На підприємстві трапляється відключення живлення.</p>
+        <ul class="scenario-steps">
+          <li>Система виявляє збій та надсилає сигнал до модема</li>
+          <li>SMS надсилається черговим технікам</li>
+          <li>Інцидент реєструється для аналізу та звіту post-mortem</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Teltonika -->
+  <div style="max-width:900px;margin:2rem auto 0;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:1rem;">Запропоновані послуги</h3>
+    <div class="services-grid">
+      <div class="service-item">
+        <h4>Налаштування Teltonika</h4>
+        <p>Повне встановлення та конфігурація модемів для надсилання SMS/Email-сповіщень.</p>
+      </div>
+      <div class="service-item">
+        <h4>Інтеграція SCADA</h4>
+        <p>Підключення до наявних систем нагляду для автоматичного спрацьовування.</p>
+      </div>
+      <div class="service-item">
+        <h4>Сервер Linux Debian</h4>
+        <p>Встановлення та налаштування InfluxDB і Grafana для зберігання та візуалізації.</p>
+      </div>
+      <div class="service-item">
+        <h4>Індивідуальні скрипти</h4>
+        <p>Розробка скриптів для обробки даних і правил сповіщень.</p>
+      </div>
+      <div class="service-item">
+        <h4>Навчання команд</h4>
+        <p>Навчання персоналу користуванню системою та керуванню інцидентами.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vpn" class="alt">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 04 / Безпека</div>
+    <div>
+      <h2>NetBird — <em>Zero Trust VPN</em></h2>
+      <p>Сучасна альтернатива застарілим VPN. Індивідуальний доступ за токеном, наскрізне шифрування WireGuard®, без відкривання портів на firewall клієнта.</p>
+    </div>
+  </div>
+  <div class="nb-banner">
+    <div class="nb-banner-logo">NetBird</div>
+    <p>Open-source платформа Zero Trust на базі WireGuard® — наскрізно зашифровані peer-to-peer з&#39;єднання, без відкриття портів чи складних налаштувань firewall.</p>
+  </div>
+
+  <!-- SVG NETBIRD ARCHITECTURE DIAGRAM -->
+  <div class="diagram-wrap" style="margin-bottom:2rem;">
+    <svg width="100%" viewBox="0 0 860 420" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Архітектура NetBird Zero Trust VPN</title>
+      <desc>Схема, що показує наскрізно зашифровані peer-to-peer з&#39;єднання між пристроями через NetBird/WireGuard</desc>
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </marker>
+      </defs>
+
+      <!-- Background zones -->
+      <rect x="30" y="20" width="190" height="380" rx="14" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="125" y="46" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500" fill="#0F6E56" letter-spacing="0.06em">ОБ&#39;ЄКТ КЛІЄНТА</text>
+
+      <rect x="640" y="20" width="190" height="380" rx="14" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="735" y="46" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500" fill="#0C447C" letter-spacing="0.06em">ВІДДАЛЕНИЙ ДОСТУП</text>
+
+      <!-- Central NetBird relay -->
+      <rect x="345" y="150" width="170" height="70" rx="12" fill="#0C447C" stroke="#185FA5" stroke-width="1.5"/>
+      <text x="430" y="178" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="500" fill="#fff">NetBird</text>
+      <text x="430" y="196" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" fill="rgba(255,255,255,0.7)">Control plane · WireGuard®</text>
+      <text x="430" y="214" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="rgba(255,255,255,0.55)">Self-hosted VPS · Hetzner / OVH</text>
+
+      <!-- PLC / SCADA node -->
+      <rect x="50" y="80" width="150" height="54" rx="10" fill="#fff" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="125" y="104" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0F6E56">ПЛК</text>
+      <text x="125" y="121" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0F6E56" opacity=".7">Siemens S7 · Modbus TCP</text>
+
+      <!-- Grafana/Linux node -->
+      <rect x="50" y="180" width="150" height="54" rx="10" fill="#fff" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="125" y="203" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0F6E56">Сервер Linux</text>
+      <text x="125" y="220" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0F6E56" opacity=".7">InfluxDB · Grafana · Telegraf</text>
+
+      <!-- Teltonika node -->
+      <rect x="50" y="280" width="150" height="54" rx="10" fill="#fff" stroke="#9FE1CB" stroke-width="1.5"/>
+      <text x="125" y="303" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0F6E56">Модем Teltonika</text>
+      <text x="125" y="320" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#0F6E56" opacity=".7">Роутер RUTM · 4G/5G · SMS</text>
+
+      <!-- Remote: Engineer PC -->
+      <rect x="660" y="70" width="150" height="54" rx="10" fill="#fff" stroke="#B5D4F4" stroke-width="1.5"/>
+      <text x="735" y="93" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0C447C">ПК інженера</text>
+      <text x="735" y="110" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0C447C" opacity=".7">Windows / Linux / macOS</text>
+
+      <!-- Remote: Mobile -->
+      <rect x="660" y="170" width="150" height="54" rx="10" fill="#fff" stroke="#B5D4F4" stroke-width="1.5"/>
+      <text x="735" y="193" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0C447C">Смартфон</text>
+      <text x="735" y="210" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0C447C" opacity=".7">iOS · Android · Індивідуальний токен</text>
+
+      <!-- Remote: Office -->
+      <rect x="660" y="270" width="150" height="54" rx="10" fill="#fff" stroke="#B5D4F4" stroke-width="1.5"/>
+      <text x="735" y="293" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" font-weight="500" fill="#0C447C">Офіс / VM</text>
+      <text x="735" y="310" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="10" fill="#0C447C" opacity=".7">VMware · Hyper-V · Proxmox</text>
+
+      <!-- Arrows: site → NetBird (control) -->
+      <line x1="200" y1="107" x2="345" y2="175" stroke="#9FE1CB" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="200" y1="207" x2="345" y2="185" stroke="#9FE1CB" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="200" y1="307" x2="345" y2="195" stroke="#9FE1CB" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+
+      <!-- Arrows: NetBird → remote (control) -->
+      <line x1="515" y1="175" x2="660" y2="97" stroke="#B5D4F4" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="515" y1="185" x2="660" y2="197" stroke="#B5D4F4" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+      <line x1="515" y1="195" x2="660" y2="297" stroke="#B5D4F4" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr)" fill="none"/>
+
+      <!-- P2P direct tunnel highlight -->
+      <path d="M200 107 C310 60 560 60 660 97" stroke="#185FA5" stroke-width="2" fill="none" marker-end="url(#arr)" opacity=".55"/>
+      <text x="430" y="52" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="11" font-weight="500" fill="#185FA5">Зашифрований тунель P2P WireGuard (прямий)</text>
+
+      <!-- P2P mobile -->
+      <path d="M200 207 C310 390 560 390 660 297" stroke="#185FA5" stroke-width="1.5" fill="none" marker-end="url(#arr)" opacity=".35"/>
+
+      <!-- Legend -->
+      <line x1="50" y1="390" x2="90" y2="390" stroke="#9FE1CB" stroke-width="1.5" stroke-dasharray="6 3" fill="none"/>
+      <text x="96" y="394" font-family="Inter Tight,sans-serif" font-size="10" fill="#6B6B67">Сигнал керування</text>
+      <line x1="200" y1="390" x2="240" y2="390" stroke="#185FA5" stroke-width="2" fill="none"/>
+      <text x="246" y="394" font-family="Inter Tight,sans-serif" font-size="10" fill="#6B6B67">Прямий тунель P2P (шифр.)</text>
+      <rect x="400" y="382" width="10" height="10" rx="2" fill="#E1F5EE" stroke="#9FE1CB" stroke-width="1"/>
+      <text x="416" y="392" font-family="Inter Tight,sans-serif" font-size="10" fill="#6B6B67">Зона клієнта</text>
+      <rect x="510" y="382" width="10" height="10" rx="2" fill="#E6F1FB" stroke="#B5D4F4" stroke-width="1"/>
+      <text x="526" y="392" font-family="Inter Tight,sans-serif" font-size="10" fill="#6B6B67">Віддалена зона</text>
+    </svg>
+    <div class="diagram-label">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Архітектура NetBird — кожне P2P-з&#39;єднання шифрується наскрізно через WireGuard, без відкриття портів на firewall клієнта
+    </div>
+  </div>
+  
+<div class="grid grid-3">
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">Zero Trust</span>
+    <h3>Безпека без периметра</h3>
+    <p>Кожне з&#39;єднання автентифіковане та зашифроване. Детальний доступ для кожного користувача, який можна відкликати будь-коли з панелі керування.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">P2P WireGuard</span>
+    <h3>Пряме з&#39;єднання з високою продуктивністю</h3>
+    <p>Прямий трафік між пристроями без центрального сервера. Мінімальна затримка — ідеально для Modbus, S7, OPC UA у виробництві.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">Індивідуальний токен</span>
+    <h3>Контрольований доступ для кожного користувача</h3>
+    <p>Кожен інженер-автоматизатор має персональний токен. Доступ обмежений дозволеною внутрішньою мережею — з можливістю відстеження та відкликання.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">Кросплатформність</span>
+    <h3>Windows, Linux, мобільні</h3>
+    <p>Агент NetBird для Windows, Linux, macOS, iOS та Android. Швидке розгортання на робочих станціях інженерів.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">Єдина панель</span>
+    <h3>Централізоване керування</h3>
+    <p>Контроль доступу, керування користувачами та політиками безпеки через інтуїтивний веб-інтерфейс.</p>
+  </div>
+  <div class="card">
+    <div class="card-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+      </svg>
+    </div>
+    <span class="tag tag-teal">Open Source</span>
+    <h3>Self-hosted інфраструктура</h3>
+    <p>Self-hosted VM (Hetzner / OVH / Mikrotik) з пропускною здатністю, цілком достатньою для промислового використання. Без прив&#39;язки до пропрієтарного постачальника.</p>
+  </div>
+</div>
+
+  <div class="info-box">
+    Ця система замінює нативне сповіщення PcVue сучасною Zero Trust інфраструктурою — сумісна з усіма наявними проєктами SCADA, незалежно від протоколу (S7, Modbus, OPC UA, MQTT).
+  </div>
+</section>
+
+<section id="netbird-detail">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 05 / NetBird</div>
+    <div>
+      <h2>NetBird — <em>детальний огляд</em></h2>
+      <p>Кросплатформна сумісність, робота peer-to-peer та послуги інтеграції для промислових і багатомайданчикових середовищ.</p>
+    </div>
+  </div>
+
+  <!-- NetBird visuals -->
+  <div class="photo-grid" style="margin-top:2rem;">
+    <div class="photo-card reveal">
+      <div class="product-visual">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect width="400" height="240" fill="#F8FAFC"/>
+          <!-- Window chrome -->
+          <rect x="0" y="0" width="400" height="26" fill="#EEF2F6"/>
+          <circle cx="14" cy="13" r="3.5" fill="#FF5F56"/>
+          <circle cx="28" cy="13" r="3.5" fill="#FFBD2E"/>
+          <circle cx="42" cy="13" r="3.5" fill="#27C93F"/>
+          <text x="62" y="17" font-family="JetBrains Mono,monospace" font-size="9" fill="#888">netbird.io · peers</text>
+          <!-- Sidebar -->
+          <rect x="0" y="26" width="70" height="214" fill="#fff" stroke="#E5E7EB" stroke-width="0.5"/>
+          <circle cx="14" cy="46" r="3" fill="#0E3B73"/>
+          <text x="24" y="50" font-family="Inter Tight,sans-serif" font-size="9" fill="#0E3B73" font-weight="600">Peers</text>
+          <circle cx="14" cy="68" r="3" fill="#CBD5E0"/>
+          <text x="24" y="72" font-family="Inter Tight,sans-serif" font-size="9" fill="#888">Groups</text>
+          <circle cx="14" cy="90" r="3" fill="#CBD5E0"/>
+          <text x="24" y="94" font-family="Inter Tight,sans-serif" font-size="9" fill="#888">Policies</text>
+          <circle cx="14" cy="112" r="3" fill="#CBD5E0"/>
+          <text x="24" y="116" font-family="Inter Tight,sans-serif" font-size="9" fill="#888">Routes</text>
+          <circle cx="14" cy="134" r="3" fill="#CBD5E0"/>
+          <text x="24" y="138" font-family="Inter Tight,sans-serif" font-size="9" fill="#888">DNS</text>
+          <circle cx="14" cy="156" r="3" fill="#CBD5E0"/>
+          <text x="24" y="160" font-family="Inter Tight,sans-serif" font-size="9" fill="#888">Users</text>
+          <!-- Main content: table -->
+          <text x="86" y="52" font-family="Instrument Serif,serif" font-size="16" fill="#111" font-weight="400">Peers <tspan fill="#888" font-family="JetBrains Mono,monospace" font-size="10">· 12 active</tspan></text>
+          <!-- Table header -->
+          <rect x="86" y="64" width="300" height="22" fill="#F3F4F6"/>
+          <text x="96" y="78" font-family="JetBrains Mono,monospace" font-size="8" fill="#6B7280" letter-spacing="1">NAME</text>
+          <text x="200" y="78" font-family="JetBrains Mono,monospace" font-size="8" fill="#6B7280" letter-spacing="1">IP</text>
+          <text x="280" y="78" font-family="JetBrains Mono,monospace" font-size="8" fill="#6B7280" letter-spacing="1">GROUP</text>
+          <text x="350" y="78" font-family="JetBrains Mono,monospace" font-size="8" fill="#6B7280" letter-spacing="1">STATUS</text>
+          <!-- Rows (peer names, IPs, statuses are data, not translated) -->
+          <g font-family="Inter Tight,sans-serif" font-size="10" fill="#1F2937">
+            <rect x="86" y="86" width="300" height="26" fill="#fff"/>
+            <circle cx="94" cy="99" r="3" fill="#27C93F"/>
+            <text x="103" y="102">scada-lyon-01</text>
+            <text x="200" y="102" font-family="JetBrains Mono,monospace" fill="#6B7280" font-size="9">100.64.0.12</text>
+            <rect x="278" y="93" width="56" height="13" rx="6" fill="#EEF4FB"/>
+            <text x="284" y="102" fill="#0E3B73" font-size="9">production</text>
+            <circle cx="358" cy="99" r="3" fill="#27C93F"/>
+            <text x="366" y="102" fill="#27C93F" font-size="9">online</text>
+
+            <rect x="86" y="112" width="300" height="26" fill="#F9FAFB"/>
+            <circle cx="94" cy="125" r="3" fill="#27C93F"/>
+            <text x="103" y="128">rut956-clauger</text>
+            <text x="200" y="128" font-family="JetBrains Mono,monospace" fill="#6B7280" font-size="9">100.64.0.28</text>
+            <rect x="278" y="119" width="56" height="13" rx="6" fill="#E1F5EE"/>
+            <text x="284" y="128" fill="#0F6E56" font-size="9">field</text>
+            <circle cx="358" cy="125" r="3" fill="#27C93F"/>
+            <text x="366" y="128" fill="#27C93F" font-size="9">online</text>
+
+            <rect x="86" y="138" width="300" height="26" fill="#fff"/>
+            <circle cx="94" cy="151" r="3" fill="#27C93F"/>
+            <text x="103" y="154">pcvue-server</text>
+            <text x="200" y="154" font-family="JetBrains Mono,monospace" fill="#6B7280" font-size="9">100.64.0.05</text>
+            <rect x="278" y="145" width="56" height="13" rx="6" fill="#EEF4FB"/>
+            <text x="284" y="154" fill="#0E3B73" font-size="9">production</text>
+            <circle cx="358" cy="151" r="3" fill="#27C93F"/>
+            <text x="366" y="154" fill="#27C93F" font-size="9">online</text>
+
+            <rect x="86" y="164" width="300" height="26" fill="#F9FAFB"/>
+            <circle cx="94" cy="177" r="3" fill="#FFBD2E"/>
+            <text x="103" y="180">laptop-engineer-03</text>
+            <text x="200" y="180" font-family="JetBrains Mono,monospace" fill="#6B7280" font-size="9">100.64.0.41</text>
+            <rect x="278" y="171" width="56" height="13" rx="6" fill="#FCF0DA"/>
+            <text x="284" y="180" fill="#7A4A0B" font-size="9">remote</text>
+            <circle cx="358" cy="177" r="3" fill="#FFBD2E"/>
+            <text x="366" y="180" fill="#A87100" font-size="9">idle</text>
+
+            <rect x="86" y="190" width="300" height="26" fill="#fff"/>
+            <circle cx="94" cy="203" r="3" fill="#CBD5E0"/>
+            <text x="103" y="206" fill="#9CA3AF">framatome-vpn</text>
+            <text x="200" y="206" font-family="JetBrains Mono,monospace" fill="#9CA3AF" font-size="9">100.64.0.67</text>
+            <rect x="278" y="197" width="56" height="13" rx="6" fill="#F3F4F6"/>
+            <text x="284" y="206" fill="#6B7280" font-size="9">archived</text>
+            <circle cx="358" cy="203" r="3" fill="#CBD5E0"/>
+            <text x="366" y="206" fill="#9CA3AF" font-size="9">offline</text>
+          </g>
+        </svg>
+      </div>
+      <div class="photo-card-body">
+        <h3>Панель керування NetBird</h3>
+        <p>Керування пірами (peers), токенами, політиками та маршрутами — централізований інтуїтивний веб-інтерфейс, підтримує self-hosting.</p>
+      </div>
+    </div>
+    <div class="photo-card reveal reveal-delay-1">
+      <div class="product-visual">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="ztbg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0B1F3A"/>
+              <stop offset="100%" stop-color="#0F6E56"/>
+            </linearGradient>
+            <radialGradient id="pulse" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#5EE270" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#5EE270" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="240" fill="url(#ztbg)"/>
+          <!-- Concentric circles -->
+          <circle cx="200" cy="120" r="100" fill="none" stroke="#fff" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="2,4"/>
+          <circle cx="200" cy="120" r="70" fill="none" stroke="#fff" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="2,4"/>
+          <circle cx="200" cy="120" r="40" fill="none" stroke="#fff" stroke-opacity="0.18" stroke-width="1"/>
+          <!-- Central shield -->
+          <circle cx="200" cy="120" r="30" fill="url(#pulse)"/>
+          <path d="M200,100 L215,108 V124 C215,134 208,142 200,145 C192,142 185,134 185,124 V108 Z" fill="#00A0DC"/>
+          <path d="M193,122 L198,127 L208,116" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Peer nodes around (PLC/RTU/HMI/ENG are technical labels, kept) -->
+          <g>
+            <circle cx="100" cy="60" r="14" fill="#0F6E56" stroke="#5EE270" stroke-width="1.5"/>
+            <text x="100" y="64" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#fff">PLC</text>
+            <line x1="112" y1="68" x2="180" y2="110" stroke="#5EE270" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+            <circle cx="320" cy="55" r="14" fill="#0F6E56" stroke="#5EE270" stroke-width="1.5"/>
+            <text x="320" y="59" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#fff">RTU</text>
+            <line x1="308" y1="64" x2="222" y2="108" stroke="#5EE270" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+            <circle cx="70" cy="180" r="14" fill="#0E3B73" stroke="#7FD4F5" stroke-width="1.5"/>
+            <text x="70" y="184" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#fff">HMI</text>
+            <line x1="84" y1="175" x2="175" y2="132" stroke="#7FD4F5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+            <circle cx="340" cy="185" r="14" fill="#0E3B73" stroke="#7FD4F5" stroke-width="1.5"/>
+            <text x="340" y="189" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="7" fill="#fff">ENG</text>
+            <line x1="327" y1="180" x2="225" y2="134" stroke="#7FD4F5" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+          </g>
+          <!-- Labels -->
+          <text x="200" y="40" text-anchor="middle" font-family="Instrument Serif,serif" font-size="18" fill="#fff" font-style="italic">Zero Trust Network</text>
+          <text x="200" y="220" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8" fill="#7FD4F5" letter-spacing="2">EACH CONNECTION VERIFIED · ENCRYPTED · AUDITED</text>
+        </svg>
+      </div>
+      <div class="photo-card-body">
+        <h3>Захищений доступ Zero Trust</h3>
+        <p>Кожне з&#39;єднання автентифікується індивідуально та шифрується — без відкриття портів, без складного традиційного VPN.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Compatibilité -->
+  <h3 style="font-size:16px;font-weight:500;max-width:900px;margin:2.5rem auto 1rem;">Сумісність та встановлення</h3>
+  <div class="nb-compat-grid">
+    <div class="nb-compat-card">
+      <h4>
+        <span class="nb-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </span>
+        Комп&#39;ютери та сервери
+      </h4>
+      <p>Windows, macOS, Linux (Debian, Ubuntu, CentOS). Ідеально для робочих станцій інженерів та серверів нагляду SCADA.</p>
+    </div>
+    <div class="nb-compat-card">
+      <h4>
+        <span class="nb-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12" y2="18"/></svg>
+        </span>
+        Мобільні пристрої
+      </h4>
+      <p>iOS та Android. Дозволяє технікам отримувати доступ до промислових систем зі смартфонів або планшетів у дорозі.</p>
+    </div>
+    <div class="nb-compat-card">
+      <h4>
+        <span class="nb-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+        </span>
+        Маршрутизатори OpenWRT
+      </h4>
+      <p>Встановлення на маршрутизатори OpenWRT для захищеного віддаленого доступу до всіх пристроїв локальної промислової мережі.</p>
+    </div>
+    <div class="nb-compat-card">
+      <h4>
+        <span class="nb-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </span>
+        VM та Cloud
+      </h4>
+      <p>Інтеграція з VMware, Hyper-V, Proxmox та хмарне розгортання для централізованого керування багатьма об&#39;єктами.</p>
+    </div>
+    <div class="nb-compat-card">
+      <h4>
+        <span class="nb-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </span>
+        IoT та ПЛК
+      </h4>
+      <p>Сумісність з IoT-пристроями та промисловими ПЛК — захищає зв&#39;язок між датчиками, ПЛК та системами SCADA.</p>
+    </div>
+  </div>
+
+  <!-- Fonctionnement -->
+  <div class="nb-flow" style="margin-top:2.5rem;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:0.5rem;">Як працює NetBird</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:0;">Архітектура WireGuard peer-to-peer з централізованим керуванням доступом.</p>
+    <div class="nb-flow-steps">
+      <div class="nb-flow-step">
+        <div class="step-n">Крок 1</div>
+        <h4>Захищене з&#39;єднання</h4>
+        <p>Пристрої підключаються до мережі NetBird через протокол WireGuard — наскрізне шифрування без відкриття портів.</p>
+      </div>
+      <div class="nb-flow-step">
+        <div class="step-n">Крок 2</div>
+        <h4>Централізоване керування</h4>
+        <p>Централізована панель дозволяє керувати доступом користувачів, мережевими політиками та зареєстрованими пристроями.</p>
+      </div>
+      <div class="nb-flow-step">
+        <div class="step-n">Крок 3</div>
+        <h4>Доступ до ресурсів</h4>
+        <p>Авторизовані користувачі отримують доступ до систем SCADA, ПЛК та промислового обладнання у захищений та відстежуваний спосіб.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services NetBird -->
+  <div style="max-width:900px;margin:2.5rem auto 0;">
+    <h3 style="font-size:16px;font-weight:500;margin-bottom:1rem;">Послуги, що надаються з NetBird</h3>
+    <div class="services-grid">
+      <div class="service-item">
+        <h4>Розгортання NetBird</h4>
+        <p>Налаштування та розгортання для промислових компаній — self-hosted або хмарне.</p>
+      </div>
+      <div class="service-item">
+        <h4>Інтеграція SCADA</h4>
+        <p>Захищений доступ до даних виробництва та наявних систем нагляду.</p>
+      </div>
+      <div class="service-item">
+        <h4>Multi-device</h4>
+        <p>Встановлення на ПК, серверах, маршрутизаторах OpenWRT, мобільних пристроях та віртуальних машинах.</p>
+      </div>
+      <div class="service-item">
+        <h4>Навчання команд</h4>
+        <p>Навчання роботі з NetBird для самостійного керування доступом і токенами.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARAISON -->
+
+
+<section id="comparaison" class="alt">
+  <div class="section-header reveal">
+    <div class="section-num">Р. 06 / Порівняння</div>
+    <div>
+      <h2>Наше рішення <em>vs</em> ринкові альтернативи</h2>
+      <p>Об&#39;єктивне порівняння основних платформ SCADA-сповіщень, доступних у 2026 — Alert Micromedia, WIN-911, ScadaPhone.</p>
+    </div>
+  </div>
+  <div class="compare-wrap">
+    <div class="sol-cards">
+      <div class="sol-card">
+        <span class="tag tag-amber">Постачальник</span>
+        <div class="sol-name">Alert Micromedia</div>
+        <div class="sol-sub">Історичне рішення PcVue, спеціалізований конектор Windows</div>
+        <div class="sol-price" style="font-size:14px;">Ліцензія + GSM-модем</div>
+        <div class="sol-price-lbl">пропрієтарна</div>
+      </div>
+      <div class="sol-card">
+        <span class="tag tag-amber">Постачальник</span>
+        <div class="sol-name">WIN-911</div>
+        <div class="sol-sub">Популярне у США, Teams/Rockwell, лише Windows</div>
+        <div class="sol-price" style="font-size:14px;">Щорічна ліцензія</div>
+        <div class="sol-price-lbl">за робоче місце</div>
+      </div>
+      <div class="sol-card">
+        <span class="tag tag-amber">Постачальник</span>
+        <div class="sol-name">ScadaPhone</div>
+        <div class="sol-sub">Windows, OPC/DDE, базові голос + SMS</div>
+        <div class="sol-price" style="font-size:14px;">Ліцензія</div>
+        <div class="sol-price-lbl">пропрієтарна</div>
+      </div>
+      <div class="sol-card featured">
+        <span class="tag tag-blue">Наша пропозиція</span>
+        <div class="sol-name">Стек L&#39;admin</div>
+        <div class="sol-sub">Teltonika + InfluxDB + Grafana + NetBird WireGuard</div>
+        <div class="sol-price" style="font-size:14px;">100% open source</div>
+        <div class="sol-price-lbl">без пропрієтарної ліцензії</div>
+      </div>
+    </div>
+
+    <div class="compare-intro">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#185FA5" stroke-width="2" style="flex-shrink:0" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      <p>Наше рішення — єдине, що поєднує SMS/Email-сповіщення, історію даних, дашборди Grafana та доступ через VPN Zero Trust — у відкритому коді та без пропрієтарної ліцензії.</p>
+    </div>
+
+    <table class="ct">
+      <thead>
+        <tr>
+          <th>Критерій</th>
+          <th>Alert Micromedia</th>
+          <th>WIN-911</th>
+          <th>ScadaPhone</th>
+          <th class="ours">Наше рішення</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td colspan="5" class="ct-section">Сумісність та архітектура</td></tr>
+        <tr>
+          <td>Modbus TCP / OPC UA</td>
+          <td class="part">Частково (OPC)</td>
+          <td class="part">Частково (OPC)</td>
+          <td class="part">Частково (OPC/DDE)</td>
+          <td class="yes ours-col">Так (нативно)</td>
+        </tr>
+        <tr>
+          <td>Протокол S7 Siemens</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (Telegraf)</td>
+        </tr>
+        <tr>
+          <td>Linux / multi-OS</td>
+          <td class="no">Лише Windows</td>
+          <td class="no">Лише Windows</td>
+          <td class="no">Лише Windows</td>
+          <td class="yes ours-col">Нативний Linux</td>
+        </tr>
+        <tr>
+          <td>Віртуалізація VM</td>
+          <td class="part">Можливо</td>
+          <td class="part">Можливо</td>
+          <td class="part">Можливо</td>
+          <td class="yes ours-col">Нативно (KVM/VMware)</td>
+        </tr>
+        <tr><td colspan="5" class="ct-section">Сповіщення та повідомлення</td></tr>
+        <tr>
+          <td>SMS / Email</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes ours-col">Так</td>
+        </tr>
+        <tr>
+          <td>Голосовий дзвінок</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="no ours-col">Ні*</td>
+        </tr>
+        <tr>
+          <td>Умови ІСТИНА / ХИБА</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes ours-col">Так (Grafana)</td>
+        </tr>
+        <tr>
+          <td>Ескалація / чергування</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="yes">Так</td>
+          <td class="part ours-col">Через Grafana OnCall</td>
+        </tr>
+        <tr><td colspan="5" class="ct-section">Дані та візуалізація</td></tr>
+        <tr>
+          <td>Історія даних</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (InfluxDB)</td>
+        </tr>
+        <tr>
+          <td>Дашборди / графіки</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (Grafana)</td>
+        </tr>
+        <tr>
+          <td>Аналітика та тренди</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так</td>
+        </tr>
+        <tr><td colspan="5" class="ct-section">Віддалений доступ та безпека</td></tr>
+        <tr>
+          <td>VPN / доступ до мережі клієнта</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (NetBird)</td>
+        </tr>
+        <tr>
+          <td>Zero Trust / індивідуальний токен</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так</td>
+        </tr>
+        <tr>
+          <td>Мобільний доступ (iOS / Android)</td>
+          <td class="part">Обмежено</td>
+          <td class="yes">Так (Teams)</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (NetBird)</td>
+        </tr>
+        <tr><td colspan="5" class="ct-section">Економіка</td></tr>
+        <tr>
+          <td>Open source</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="no">Ні</td>
+          <td class="yes ours-col">Так (100%)</td>
+        </tr>
+        <tr>
+          <td>Потрібна щорічна ліцензія</td>
+          <td class="no">Так</td>
+          <td class="no">Так</td>
+          <td class="no">Так</td>
+          <td class="yes ours-col">Ні</td>
+        </tr>
+        <tr>
+          <td>Місячна вартість інфраструктури</td>
+          <td class="no">Висока</td>
+          <td class="no">Висока</td>
+          <td class="part">Середня</td>
+          <td class="yes ours-col">Низька (self-hosted)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:10px;">* Голосові виклики можуть бути додані через Twilio за потреби клієнта.</p>
+  </div>
+</section>
+
+<section id="about" class="about-bg">
+  <picture class="about-bg-picture">
+    <source type="image/webp" srcset="/img/about-workspace.webp">
+    <img class="about-bg-image" src="/img/about-workspace.jpg"
+         alt="" aria-hidden="true"
+         width="600" height="812"
+         loading="lazy" decoding="async">
+  </picture>
+  <div class="section-header reveal">
+    <div class="section-num">Р. 07 / Досвід</div>
+    <div>
+      <h2><em>Про нас</em></h2>
+      <p>15 років польового досвіду в промисловій автоматизації та нагляді SCADA — від ядерної галузі до харчової промисловості.</p>
+    </div>
+  </div>
+  <div class="about-wrap">
+    <div class="about-header">
+      <div class="avatar">
+        <picture>
+          <source type="image/webp" srcset="/img/avatar.webp">
+          <img src="/img/avatar.jpg" alt="Олександр Афанасьєв, портрет" width="152" height="152" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div>
+        <div class="about-name">Олександр Афанасьєв</div>
+        <div class="about-sub">Керівник EURL L&#39;admin · Ліон, Франція</div>
+        <div class="proto-tags" style="margin-top:8px;">
+          <span class="proto-tag">Французька</span>
+          <span class="proto-tag">Англійська (професійний рівень)</span>
+          <span class="proto-tag">Чеська (вільно)</span>
+          <span class="proto-tag">Російська / Українська</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item current">
+        <div class="tl-date">2024 — теперішній час</div><div class="current-badge">Поточний</div>
+        <div class="tl-title">Керівник міграції SCADA — Framatome Jarrie</div>
+        <div class="tl-desc">Міграція PcVue 11 → 16.3 для ядерного промислового об&#39;єкта. Технічний керівник проєкту модернізації.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2023 — 2024</div>
+        <div class="tl-title">Інженер-автоматизатор / розробник — Clauger (Brignais)</div>
+        <div class="tl-desc">Розробка SCADA PcVue 15.2–16.1. Резервовані системи до 14 000 змінних (S7 / Modbus). VM Linux Debian + InfluxDB + Grafana для обліку електроенергії.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022 — 2023</div>
+        <div class="tl-title">Консультант з промислової ІТ — Ngen / Clauger</div>
+        <div class="tl-desc">PcVue 15.2, скриптинг VBA, програмування ПЛК Siemens, VPN.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2022</div>
+        <div class="tl-title">Консультант — NEO2 / Clauger (проєкт AOSTE)</div>
+        <div class="tl-desc">Міграція ControlMaestro → PcVue 15.2. Модернізація мережі PROFIBUS → TCP/IP.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2021</div>
+        <div class="tl-title">Стажист з промислової ІТ — VT-Europe (проєкт Sanofi)</div>
+        <div class="tl-desc">SCADA + моніторинг InfluxDB / Grafana / Node-RED для промислового парогенератора. VPN Mikrotik + Proxmox + Ubuntu.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2014 — 2017</div>
+        <div class="tl-title">Системний та мережевий адміністратор — QROK GmbH (Одеса)</div>
+        <div class="tl-desc">Адміністрування Windows Server, VPN, віртуалізація Hyper-V / Proxmox, підтримка 24/7.</div>
+      </div>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-box"><h3>SCADA</h3><p>PcVue, Wonderware InTouch, ControlExpert, WinCC, Node-RED, DreamReport</p></div>
+      <div class="skill-box"><h3>Протоколи</h3><p>Modbus TCP, S7, OPC UA/DA, MQTT, PROFIBUS → TCP/IP</p></div>
+      <div class="skill-box"><h3>ПЛК</h3><p>Siemens S3xx–S15xx, Schneider, Wago — TIA Portal 16–19, STEP 7</p></div>
+      <div class="skill-box"><h3>Дані / Linux</h3><p>InfluxDB, Grafana, Telegraf, PostgreSQL, SQL Server, Debian/Ubuntu</p></div>
+      <div class="skill-box"><h3>Віртуалізація</h3><p>VMware Workstation Pro, KVM, Hyper-V, Proxmox, VPS/VDS</p></div>
+      <div class="skill-box"><h3>Мережа / VPN</h3><p>NetBird, WireGuard, Mikrotik, Cisco, pfSense, LoRaWAN, Zigbee</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-section" id="contact">
+  <h2>Є SCADA- або VPN-проєкт?</h2>
+  <p>Зв&#39;яжіться з нами для безкоштовної консультації та оцінки вашого проєкту — міграції, розробки або безпечного віддаленого доступу.</p>
+  <div class="contact-chips">
+    <a class="contact-chip" href="mailto:contact@ladmin.fr">contact@ladmin.fr</a>
+    <div class="contact-chip">Ліон / Франція</div>
+  </div>
+
+  <form class="contact-form" id="contactForm" action="https://formsubmit.co/contact@ladmin.fr" method="POST" novalidate>
+    <input type="hidden" name="_subject" value="[ladmin.fr] Нове повідомлення з ladmin.fr">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="_submitted_at" value="">
+    <input type="text" name="_website" style="position:absolute;left:-9999px;opacity:0" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <div class="form-row">
+      <div class="form-field">
+        <label for="cf-name">Повне ім&#39;я *</label>
+        <input type="text" id="cf-name" name="name" required autocomplete="name"
+               placeholder=" " aria-describedby="cf-name-error">
+        <span class="field-error" id="cf-name-error" aria-live="polite" aria-atomic="true"
+              data-msg-required="Це поле обов&#39;язкове"></span>
+      </div>
+      <div class="form-field">
+        <label for="cf-email">Email *</label>
+        <input type="email" id="cf-email" name="email" required autocomplete="email"
+               placeholder=" " aria-describedby="cf-email-error">
+        <span class="field-error" id="cf-email-error" aria-live="polite" aria-atomic="true"
+              data-msg-required="Це поле обов&#39;язкове"
+              data-msg-email="Невірна email-адреса"></span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="cf-company">Компанія</label>
+        <input type="text" id="cf-company" name="company" autocomplete="organization">
+      </div>
+      <div class="form-field">
+        <label for="cf-subject">Тема</label>
+        <select id="cf-subject" name="subject">
+          <option value="SCADA / PcVue">SCADA / PcVue</option>
+          <option value="Monitoring Teltonika">Моніторинг Teltonika</option>
+          <option value="VPN NetBird">VPN NetBird</option>
+          <option value="Autre">Інше</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="cf-message">Повідомлення *</label>
+      <textarea id="cf-message" name="message" rows="5" required
+                placeholder="Коротко опишіть ваш проєкт…"
+                aria-describedby="cf-message-error"></textarea>
+      <span class="field-error" id="cf-message-error" aria-live="polite" aria-atomic="true"
+            data-msg-required="Це поле обов&#39;язкове"></span>
+    </div>
+    <label class="form-consent">
+      <input type="checkbox" name="rgpd" required aria-describedby="cf-consent-error">
+      <span>Я погоджуюсь, щоб мої дані використовувалися для обробки мого запиту (GDPR). Вони передаються через нашого технічного обробника FormSubmit.co для доставки електронною поштою та ніколи не передаються третім сторонам з комерційною метою.</span>
+    </label>
+    <span class="field-error" id="cf-consent-error" aria-live="polite" aria-atomic="true"
+          data-msg-consent="Ви маєте погодитися, щоб надіслати повідомлення"></span>
+    <button type="submit" class="btn-white">Надіслати повідомлення</button>
+    <div id="contactFormError" class="form-note" role="status" aria-live="polite"
+         aria-atomic="true" data-msg-blocked="Дякуємо, спробуйте ще раз за хвилину."></div>
+    <p class="form-note">Ви також можете написати безпосередньо на <a href="mailto:contact@ladmin.fr">contact@ladmin.fr</a>.</p>
+  </form>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-brand">
+        <img src="/img/logo.png" alt="L'admin" width="217" height="100">
+      </div>
+      <p style="color:var(--text-muted);font-size:12px;">Промислова ІТ — SCADA, моніторинг та VPN Zero Trust для промисловості.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Контакти</h3>
+      <a href="mailto:contact@ladmin.fr">contact@ladmin.fr</a>
+      <a href="https://www.ladmin.fr" target="_blank" rel="noopener noreferrer">www.ladmin.fr</a>
+      <a href="https://www.linkedin.com/in/oleksandr-afanasyev-929162200" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:4px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19a.66.66 0 000 .14V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+        LinkedIn
+      </a>
+      <p style="color:var(--text-muted);">254 Rue Vendôme<br>69003 Lyon — Франція</p>
+    </div>
+    <div class="footer-col">
+      <h3>Навігація</h3>
+      <a href="#scada">Послуги</a>
+      <a href="#monitoring">Моніторинг</a>
+      <a href="#vpn">NetBird VPN</a>
+      <a href="#comparaison">Порівняння</a>
+      <a href="#contact">Зв&#39;язатися</a>
+    </div>
+  </div>
+
+  <details class="legal-block" id="mentions-legales">
+    <summary>Юридична інформація та політика конфіденційності</summary>
+    <div class="legal-content">
+      <p style="font-style:italic;margin-bottom:0.75rem;">Цей текст є перекладом французького оригіналу для зручності читання. У разі розбіжностей переважає оригінал французькою мовою.</p>
+
+      <h4>Видавець сайту</h4>
+      <p>
+        <strong>EURL L'admin</strong> — Товариство з обмеженою відповідальністю з єдиним засновником (EURL)<br>
+        Юридична адреса : 254 Rue Vendôme, 69003 Lyon, Франція<br>
+        Статутний капітал : 1 000 €<br>
+        RCS Lyon : 100 686 849<br>
+        Вебсайт : <a href="https://www.ladmin.fr" target="_blank" rel="noopener noreferrer">www.ladmin.fr</a><br>
+        Email : <a href="mailto:contact@ladmin.fr">contact@ladmin.fr</a>
+      </p>
+
+      <h4>Відповідальний за публікацію</h4>
+      <p>Олександр Афанасьєв, як керівник EURL L&#39;admin.</p>
+
+      <h4>Хостинг</h4>
+      <p>
+        Cloudflare, Inc.<br>
+        101 Townsend Street, San Francisco, CA 94107, USA<br>
+        <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer">www.cloudflare.com</a>
+      </p>
+
+      <h4>Інтелектуальна власність</h4>
+      <p>Усі матеріали на цьому сайті (тексти, зображення, схеми, код, логотип) є виключною власністю EURL L&#39;admin, якщо не зазначено інше. Будь-яке відтворення, навіть часткове, потребує попереднього письмового дозволу. Згадані торгові марки (PcVue, Siemens, Teltonika, NetBird, Grafana тощо) належать їх відповідним власникам та згадуються виключно з інформаційною метою.</p>
+
+      <h4>Захист персональних даних (GDPR)</h4>
+      <p>Дані, введені у формі контактів (ім'я, email, компанія, повідомлення), обробляються виключно для відповіді на ваш запит та ніколи не передаються третім сторонам з комерційними чи рекламними цілями. Вони зберігаються протягом терміну, необхідного для обробки запиту, після чого архівуються або видаляються. Відповідно до Регламенту (ЄС) 2016/679 (GDPR) та французького Закону «Про інформатику та свободи» (Loi Informatique et Libertés) ви маєте право на доступ, виправлення, видалення, перенесення та заперечення проти обробки ваших даних. Для реалізації цих прав звертайтеся до нас за <a href="mailto:contact@ladmin.fr">contact@ladmin.fr</a>. Ви також можете подати скаргу до CNIL — французького наглядового органу (Commission nationale de l'informatique et des libertés) за адресою <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer">www.cnil.fr</a>.</p>
+      <p><strong>Технічний обробник :</strong> форма зв'язку передається через сервіс <a href="https://formsubmit.co/privacy" target="_blank" rel="noopener noreferrer">FormSubmit.co</a> (CodeCogs Ltd), який забезпечує передачу вашого повідомлення на нашу email-адресу. Цей постачальник виступає як обробник у розумінні статті 28 GDPR та обробляє ваші дані виключно для передачі, без вторинного використання.</p>
+
+      <h4>Файли cookie</h4>
+      <p>Цей сайт не використовує куки відстеження або аналітики. Можуть використовуватися лише куки, строго необхідні для функціонування сайту, без потреби у згоді — відповідно до рекомендацій CNIL.</p>
+    </div>
+  </details>
+
+  <div class="footer-bottom">
+    <div>© 2026 EURL L&#39;admin — Усі права захищені.</div>
+    <div><a href="#mentions-legales" onclick="document.getElementById('mentions-legales').open = true;" style="color:var(--text-muted);">Юридична інформація та політика конфіденційності</a></div>
+  </div>
+</footer>
+
+<script src="/assets/main.js" defer></script>
+
+</body>
+</html>

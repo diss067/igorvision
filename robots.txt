@@ -1,0 +1,5 @@
+# robots.txt for ladmin.fr
+User-agent: *
+Allow: /
+
+Sitemap: https://www.ladmin.fr/sitemap.xml
